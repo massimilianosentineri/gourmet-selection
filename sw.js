@@ -1,5 +1,5 @@
 /* Tiene una copia della pagina di accesso, così il gestionale si apre anche senza rete. Programma e dati non passano da qui. */
-const NOME = 'gourmet-771868a88c', FILE = ['./', 'config.js', 'manifest.json', 'icona-180.png', 'icona-192.png', 'icona-512.png'];
+const NOME = 'gourmet-156585cd80', FILE = ['./', 'config.js', 'manifest.json', 'icona-180.png', 'icona-192.png', 'icona-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NOME).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('gourmet-') && n !== NOME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
